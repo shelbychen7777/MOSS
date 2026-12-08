@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ name }} 的 AI 科技日报 · {{ d.date }}</title>
+<style>
+  :root {
+    --bg: #f6f7fb; --card: #ffffff; --text: #1f2330; --muted: #6b7280;
+    --accent: #4f6bff; --accent-soft: #eef1ff; --border: #e6e8f0; --hot: #ff6b4a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1117; --card: #181b24; --text: #e6e8ef; --muted: #9aa1b2;
+            --accent: #8ea0ff; --accent-soft: #232842; --border: #2a2f3d; --hot: #ff8a6e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.75 -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+  .logo { width: 56px; height: 56px; border-radius: 16px; background: var(--accent);
+          display: grid; place-items: center; font-size: 30px; flex: none; }
+  h1 { margin: 0; font-size: 24px; }
+  .date { color: var(--muted); font-size: 13px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+          padding: 18px 22px; margin: 16px 0; }
+  .overview { background: var(--accent-soft); border-color: transparent; }
+  .moss { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+  .warn { border-color: var(--hot); color: var(--hot); }
+  h2 { font-size: 18px; margin: 32px 0 8px; }
+  .top { position: relative; padding-left: 64px; }
+  .rank { position: absolute; left: 20px; top: 16px; font-size: 26px; font-weight: 800; color: var(--hot); }
+  .top h3 { margin: 0 0 4px; font-size: 16.5px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .meta { color: var(--muted); font-size: 12.5px; margin-bottom: 6px; }
+  .tag { display: inline-block; background: var(--accent-soft); color: var(--accent);
+         border-radius: 6px; padding: 0 7px; margin-right: 6px; font-size: 12px; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  li:last-child { border-bottom: 0; }
+  li .t { font-weight: 600; }
+  li .s { display: block; }
+  footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 40px; }
+  details { margin-top: 8px; } summary { cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">🤖</div>
+    <div>
+      <h1>{{ name }} 的 AI 科技日报</h1>
+      <div class="date">{{ d.date }} · 为 {{ user }} 整理</div>
+    </div>
+  </header>
+
+  {% if d.error %}<div class="card warn">⚠️ {{ d.error }}</div>{% endif %}
+
+  {% if d.overview %}
+  <div class="card overview">
+    <b>今日速览</b>　{{ d.overview }}
+    {% if d.moss_comment %}<div class="moss">🤖 <b>{{ name }}</b>：{{ d.moss_comment }}</div>{% endif %}
+  </div>
+  {% endif %}
+
+  {% if d.top %}
+  <h2>🔥 今日头条 Top{{ d.top|length }}</h2>
+  {% for e in d.top %}
+  <div class="card top">
+    <div class="rank">{{ loop.index }}</div>
+    <h3><a href="{{ e.url }}" target="_blank" rel="noopener">{{ e.title_zh or e.title }}</a></h3>
+    <div class="meta"><span class="tag">{{ e.section_name }}</span>{% if e.interests %}<span class="tag" style="background:#FEF3C7;color:#B45309;">★ 关注</span>{% endif %}{{ e.source }}{% if e.signals %} · {{ e.signals }}{% endif %}</div>
+    <div>{{ e.analysis or e.summary_zh }}</div>
+  </div>
+  {% endfor %}
+  {% endif %}
+
+  {% for s in d.sections if s.entries %}
+  <h2>{{ s.name }}</h2>
+  <div class="card"><ul>
+    {% for e in s.entries %}
+    <li><a class="t" href="{{ e.url }}" target="_blank" rel="noopener">{{ e.title_zh or e.title }}</a>{% if e.interests %} <span class="tag" style="background:#FEF3C7;color:#B45309;">★ 关注</span>{% endif %}
+      <span class="meta">　{{ e.source }}{% if e.signals %} · {{ e.signals }}{% endif %}</span>
+      {% if e.summary_zh %}<span class="s">{{ e.summary_zh }}</span>{% endif %}</li>
+    {% endfor %}
+  </ul></div>
+  {% endfor %}
+
+  <footer>
+    抓取 {{ d.stats.fetched }} 条 → 去重后 {{ d.stats.deduped }} 条 → 入选 {{ d.stats.selected }} 条 ·
+    信息源 {{ d.stats.sources_ok }}/{{ d.stats.sources_total }} 正常 · 模型 {{ d.model or "无" }} · 生成于 {{ d.generated_at }}
+    {% set bad = d.sources | rejectattr("ok") | list %}
+    {% if bad %}<details><summary>失败的信息源 ({{ bad|length }})</summary>
+      {% for s in bad %}<div>{{ s.name }}：{{ s.error }}</div>{% endfor %}</details>{% endif %}
+  </footer>
+</div>
+</body>
+</html>

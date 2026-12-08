@@ -1,0 +1,62 @@
+{
+  "name": "MOSS · AI 3D 皮肤",
+  "author": "MOSS AI Studio",
+  "size": [
+    140,
+    140
+  ],
+  "anchor": [
+    70,
+    128
+  ],
+  "actions": {
+    "idle": {
+      "dir": "idle",
+      "fps": 3,
+      "loop": true,
+      "flip_left": true
+    },
+    "walk": {
+      "dir": "walk",
+      "fps": 6,
+      "loop": true,
+      "flip_left": true
+    },
+    "sleep": {
+      "dir": "sleep",
+      "fps": 2,
+      "loop": true,
+      "flip_left": true
+    },
+    "work": {
+      "dir": "work",
+      "fps": 4,
+      "loop": true,
+      "flip_left": true
+    },
+    "done": {
+      "dir": "done",
+      "fps": 4,
+      "loop": true,
+      "flip_left": true
+    },
+    "error": {
+      "dir": "error",
+      "fps": 3,
+      "loop": true,
+      "flip_left": true
+    },
+    "drag": {
+      "dir": "drag",
+      "fps": 5,
+      "loop": true,
+      "flip_left": true
+    },
+    "talk": {
+      "dir": "talk",
+      "fps": 5,
+      "loop": true,
+      "flip_left": true
+    }
+  }
+}

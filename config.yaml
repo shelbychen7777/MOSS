@@ -1,0 +1,164 @@
+persona:
+  name: MOSS
+  user_title: BOSS
+llm:
+  provider: gemini
+  model: gemini-3.8-flash
+  api_key_env: GEMINI_API_KEY
+  routing:
+    digest: gemini
+    chat: gemini
+  profiles:
+    gemini:
+      provider: gemini
+      model: gemini-3.8-flash
+      api_key_env: GEMINI_API_KEY
+      supports_vision: true
+    deepseek:
+      provider: openai_compat
+      model: deepseek-chat
+      base_url: https://api.deepseek.com/v1
+      api_key_env: DEEPSEEK_API_KEY
+      supports_vision: false
+    qwen:
+      provider: openai_compat
+      model: qwen-plus
+      base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+      api_key_env: DASHSCOPE_API_KEY
+      supports_vision: false
+    ollama:
+      provider: openai_compat
+      model: qwen2.5:14b
+      base_url: http://127.0.0.1:11434/v1
+      api_key_env: ''
+      supports_vision: false
+    custom:
+      provider: openai_compat
+      model: gpt-4o-mini
+      base_url: ''
+      api_key_env: CUSTOM_LLM_API_KEY
+      supports_vision: true
+hotkeys:
+  enabled: true
+  open_chat: Alt+M
+  snip_ask: Alt+Shift+M
+network:
+  proxy: http://127.0.0.1:7897
+  timeout: 25
+  direct_domains:
+  - qbitai.com
+  - jiqizhixin.com
+  - 36kr.com
+  - infoq.cn
+  - ithome.com
+  - oschina.net
+paths:
+  data_dir: data
+pet:
+  skin: default
+  scale: 1.0
+  always_on_top: true
+  autonomous_walk: false
+  sleep_after_sec: 180
+schedule:
+  auto_check_on_startup: true
+  startup_delay_sec: 3
+  check_interval_min: 30
+knowledge:
+  embedding_model: gemini-embedding-001
+  embedding_dim: 768
+  batch_size: 64
+  auto_index_daily: true
+  chunk_size: 700
+  chunk_overlap: 100
+agent:
+  short_term_turns: 12
+  idle_consolidate_min: 10
+  persona_evolve_every: 3
+  max_tool_steps: 5
+  web_search_enabled: true
+digest:
+  lookback_hours: 30
+  top_n: 5
+  max_per_section: 8
+  max_items_to_llm: 320
+  interest_keywords: []
+  mute_keywords: []
+sources:
+  hackernews:
+    enabled: true
+    min_points: 40
+  arxiv:
+    enabled: true
+    categories:
+    - cs.AI
+    - cs.CL
+    - cs.LG
+    - cs.CV
+    max_results: 40
+  hf_daily_papers:
+    enabled: true
+    limit: 40
+  hf_trending_models:
+    enabled: true
+    limit: 20
+  github_trending:
+    enabled: true
+    urls:
+    - https://github.com/trending?since=daily
+    - https://github.com/trending/python?since=daily
+  rss:
+    enabled: true
+    max_per_feed: 25
+    feeds:
+    - name: OpenAI News
+      url: https://openai.com/news/rss.xml
+    - name: Google AI Blog
+      url: https://blog.google/technology/ai/rss/
+    - name: Google DeepMind
+      url: https://deepmind.google/blog/rss.xml
+    - name: Hugging Face Blog
+      url: https://huggingface.co/blog/feed.xml
+    - name: NVIDIA Blog
+      url: https://blogs.nvidia.com/feed/
+    - name: TechCrunch AI
+      url: https://techcrunch.com/category/artificial-intelligence/feed/
+    - name: The Verge AI
+      url: https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
+    - name: MIT Tech Review AI
+      url: https://www.technologyreview.com/topic/artificial-intelligence/feed
+    - name: VentureBeat AI
+      url: https://venturebeat.com/category/ai/feed/
+    - name: 量子位
+      url: https://www.qbitai.com/feed
+    - name: 36氪
+      url: https://36kr.com/feed
+    - name: IT之家
+      url: https://www.ithome.com/rss/
+tts:
+  enabled: true
+  engine: edge
+  edge_voice: zh-CN-XiaoxiaoNeural
+  edge_rate: +0%
+  local_pack: ''
+  http_url: http://127.0.0.1:9880/tts
+  http_method: POST
+  http_headers: {}
+  http_body_template: '{"text": "{text}", "text_lang": "zh"}'
+  http_response_format: wav
+companion:
+  dnd: false
+  pomodoro_work_min: 25
+  pomodoro_break_min: 5
+  sedentary_enabled: true
+  sedentary_interval_min: 50
+  water_enabled: true
+  water_interval_min: 60
+  eye_enabled: true
+  eye_interval_min: 40
+  greetings_enabled: true
+reader:
+  open_mode: webview
+  font_scale: 1.0
+ui:
+  theme: 72cc758395404bb2bf0ab48b905aeaa7

@@ -1,0 +1,28 @@
+# {{ name }} 的 AI 科技日报 · {{ d.date }}
+
+{% if d.error %}> ⚠️ {{ d.error }}
+
+{% endif -%}
+{% if d.overview %}> **今日速览**：{{ d.overview }}
+{% if d.moss_comment %}>
+> 🤖 **{{ name }}**：{{ d.moss_comment }}
+{% endif %}
+
+{% endif -%}
+{% if d.top %}## 🔥 今日头条 Top{{ d.top|length }}
+
+{% for e in d.top %}### {{ loop.index }}. [{{ e.title_zh or e.title }}]({{ e.url }}){% if e.interests %} ★ 关注{% endif %}
+
+`{{ e.section_name }}` · 来源：{{ e.source }}{% if e.signals %} · {{ e.signals }}{% endif %}
+
+{{ e.analysis or e.summary_zh }}
+
+{% endfor %}{% endif -%}
+{% for s in d.sections if s.entries %}## {{ s.name }}
+
+{% for e in s.entries %}- **[{{ e.title_zh or e.title }}]({{ e.url }})**{% if e.interests %} ★{% endif %}{% if e.summary_zh %}：{{ e.summary_zh }}{% endif %}（{{ e.source }}{% if e.signals %} · {{ e.signals }}{% endif %}）
+{% endfor %}
+{% endfor -%}
+---
+
+<sub>抓取 {{ d.stats.fetched }} 条 → 去重后 {{ d.stats.deduped }} 条 → 入选 {{ d.stats.selected }} 条 · 信息源 {{ d.stats.sources_ok }}/{{ d.stats.sources_total }} 正常 · 模型 {{ d.model or "无" }} · 生成于 {{ d.generated_at }}</sub>
